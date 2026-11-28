@@ -2,6 +2,9 @@
 
 Build a plant-disease classifier that is **evaluated honestly**, **works on field photos** and **explains its decisions**.
 
+**🌿 Live demo:** **[plant-disease-recognition-web.vercel.app](https://plant-disease-recognition-web.vercel.app)**: upload a leaf photo to get the top-3 diseases and a Grad-CAM heat-map.
+**API:** [`/health`](https://plant-disease-recognition-production.up.railway.app/health) · [interactive docs](https://plant-disease-recognition-production.up.railway.app/docs) (FastAPI on Railway)
+
 **Authors:** Revant Shukla (RA2311033010171)
 
 ---
@@ -200,8 +203,8 @@ model runs on **Railway** (a Docker container) and **Vercel** serves only the st
 **Railway (API)**
 1. [railway.com](https://railway.com) → **New Project → Deploy from GitHub repo** → pick this repo.
    Railway reads `railway.json` and builds the `Dockerfile` (first build ≈ 5 min).
-2. Service → **Settings → Networking → Generate Domain**. Copy the URL, e.g. `https://xxx.up.railway.app`.
-3. Check `https://xxx.up.railway.app/health` returns `{"status":"ok"}` (interactive docs at `/docs`).
+2. Service → **Settings → Networking → Generate Domain**. Copy the URL (this project's is `https://plant-disease-recognition-production.up.railway.app`).
+3. Check `<your-railway-url>/health` returns `{"status":"ok"}` (interactive docs at `/docs`).
 4. The service uses about **400 MB of RAM** (tested under a 512 MB / 1 vCPU cap), so it fits Railway's smallest plan.
 
 **Vercel (web page)**
@@ -239,3 +242,7 @@ Run both locally: `uvicorn server:app --port 8000`, then `cd web && API_URL=http
 7. M. A. Noyan, "Uncovering bias in the PlantVillage dataset," arXiv:2206.04374, 2022.
 8. A. Howard et al., "Searching for MobileNetV3," *IEEE/CVF ICCV*, 2019, pp. 1314–1324.
 9. R. R. Selvaraju et al., "Grad-CAM: Visual explanations from deep networks via gradient-based localization," *IEEE ICCV*, 2017, pp. 618–626.
+
+## License
+
+Released under the [MIT License](LICENSE). The PlantVillage and PlantDoc datasets keep their own licenses.
