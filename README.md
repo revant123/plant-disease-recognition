@@ -2,6 +2,8 @@
 
 Build a plant-disease classifier that is **evaluated honestly**, **works on field photos** and **explains its decisions**.
 
+**Live demo:** [plant-disease-recognition-web.vercel.app](https://plant-disease-recognition-web.vercel.app) (upload a leaf photo to get the top 3 diseases and a Grad-CAM heat-map)
+
 **Authors:** Revant Shukla (RA2311033010171)
 
 ---
@@ -56,10 +58,10 @@ flowchart LR
     A["Data<br/>New Plant Diseases (lab)<br/>PlantDoc (field)"] --> B["Pipeline<br/>leakage audit<br/>leaf-grouped split<br/>resize 224 + cache<br/>augmentation"]
     B --> C["Models<br/>Base-paper net (430k)<br/>MobileNetV3-Large (3.03M)<br/>lab + field batch sampler"]
     C --> D["Evaluation<br/>test accuracy, macro-F1<br/>leaked vs unseen leaves<br/>PlantDoc field accuracy<br/>Grad-CAM"]
-    D --> E["Deployment<br/>best checkpoint (.keras)<br/>Streamlit app"]
+    D --> E["Deployment<br/>best checkpoint (.keras)<br/>FastAPI on Railway + Vercel<br/>Streamlit app (local)"]
 ```
 
-**Tech stack:** Python · TensorFlow / Keras · Google Colab (NVIDIA T4 GPU) · Google Drive · scikit-learn · Matplotlib · Streamlit
+**Tech stack:** Python · TensorFlow / Keras · Google Colab (NVIDIA T4 GPU) · Google Drive · scikit-learn · Matplotlib · Grad-CAM · FastAPI · JavaScript · Docker · Railway · Vercel · Streamlit
 
 ## Workflow and experiments
 
